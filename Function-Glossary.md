@@ -1,21 +1,71 @@
 #  cl_init.lua
 
 
-self:Animate
+***
 
-self:AnimateFrom
+## ENT:Animate(clientProp, value, min, max, speed, damping, stickyness)
+Animates a prop according to its hardcoded pose parameters. The pose parameter needs to have the name "position" defined in the model's qc file.
 
-self:CreateRT
+> ``clientProp``:Name of the prop to be animated, defined in ENT.ClientProp.
+> ``value``: Percentage of pose parameter. Can be static integer or name of a variable. Obviously the latter should be used.
+> ``min``: minimum value of the pose parameter as defined in qc
+> ``max``: maximum value of the pose parameter as defined in qc
+> ``speed``: How quickly the animation should try to follow the animation change. It's best to play around with this value, in order to ascertain what speed looks most natural.
+> ``damping``: TODO: Find out.
+> ``stickyness``: TODO: Find out. 
 
-self:DrawDigit
+
+
+***
+
+
+
+## function ENT:AnimateFrom(clientProp,from,min,max)
+
+> TODO: Find out what it does. Never used it before or seen it used.
+
+
+***
+
+
+## function ENT:CreateRT(name, w, h)
+
+Create a rectangle of a certain dimension. Used for things like the LCD screens.
+
+> ``name``: Name of the rectangle object
+> ``w``: Width
+> ``h``: height
+
+
+***
+
+
+## function ENT:DrawDigit(cx,cy,digit,scalex,scaley,thickness)
+
+This seems to draw a segment display number. Probably used on those trains with a segmented display.
+
+> TODO
+
+
+
+
+***
+
+
+## function ENT:DrawOnPanel(index,func,overr)
+
+> TODO
+
+
+***
+
+## function ENT:DrawRTOnPanel(index,rt,overr)
+
+> TODO
+
+***
 
 self:DrawOnPanel
-
-self:DrawOnPanel
-
-self:DrawRTOnPanel
-
-self:DrawRTOnPanel
 
 self:DrawSchedule
 

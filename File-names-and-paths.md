@@ -35,6 +35,5 @@ Usually contains info on the author, which category to list the entity in, wheth
 In our case, it contains definitions for the standing area for passengers, door positions, announcer positions if applicable (you will likely code your own announcer system), camera positions, the function containing sound definitions with positioning, information on the car for the train spawner, the car's possible randomly generated car number range.
 
 
-
-```sys_***.lua``
+``sys_***.lua``
 This is the file that simulates a certain system that you define. Whether that be a simulation of a battery, air horn, a group of circuits for whatever function you think needs to be accelerated by Turbostroi, etc. I recommend looking at the files that come with Metrostroi, to get a sense of what range of things have been implemented in this file.

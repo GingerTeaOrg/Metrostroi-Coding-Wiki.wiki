@@ -5,13 +5,13 @@ The default folder for scripted entities. It's not specific to Metrostroi, but a
 ``lua/metrostroi``
 The main folder of Metrostroi. Your vehicle scripts reference other scripts in this folder. The bare script files found in here are really not something you should edit, unless you have grand plans of forking Metrostroi itself.
 
-``lua/systems``
+``lua/metrostroi/systems``
 This is the folder for train system simulations. Metrostroi prefers to modularise its scripts, so that different trains that have components in common can use one and the same script interchangeably. Turbostroi also hooks into these files specifically I believe, to speed up their execution. (Citation needed)
 
-``lua/skins``
+``lua/metrostroi/skins``
 This one is self-explanatory I think. It contains the scripts that add skin entries to the train spawner. If you implement skin support in your train script correctly, you can write a script that adds alternative liveries to your train and put them here.
 
-``lua/maps``
+``lua/metrostroi/maps``
 This folder contains scripts correlating to Metrostroi maps. They add announcers, destination boards, etc. Unless you make a map, you don't need to learn what they are in detail.
 
 ``lua/metrostroi_data``

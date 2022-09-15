@@ -204,3 +204,82 @@ This function sets an action for when a given button is released. Useful for but
 
 
 #  shared.lua
+
+## ENT.SkinType
+
+Accepts a string value. Set this to whatever name you're using in the skin registry script.
+
+## function ENT:PassengerCapacity()
+
+Tells Metrostroi how many passengers your vehicle can accept. I'd recommend making this dependant on standing area.
+
+`function ENT:PassengerCapacity()`
+    `return 81`
+`end`
+
+## ENT:GetStandingArea()
+
+Defines the area where passengers stand. Defined as Vector starting at xyz, ending at vector xyz. Experiment, or find out the rough coordinates from your Model in Blender.
+`function ENT:GetStandingArea()`
+    `return Vector(465,-20,35),Vector(60,20,35)
+`end`
+
+## ENT:InitializeSounds()
+
+Defines sounds by name, position, how long their loop is, etc. More on the sounds page.
+
+`function ENT:InitializeSounds()`
+	`self.BaseClass.InitializeSounds(self)`
+	`self.SoundNames["bell"] = {loop=0.01,"lilly/uf/u2/Bell_start.mp3","lilly/uf/u2/Bell_loop.mp3", "lilly/uf/u2/Bell_end.mp3"}	`
+	`self.SoundPositions["bell"] = {1100,1e9,Vector(386,-20,8),0.7}`
+`	self.SoundNames["Startup"] = {"lilly/uf/u2/startup.mp3"}	`
+	`self.SoundPositions["Startup"] = {800,1e9,Vector(550,0,55),1}`
+`end`
+
+## ENT.LeftDoorPositions = {} and ENT.RightDoorPositions = {}
+
+This is an array defining where the doors are. Values are defined as Array(x,y,z). If your train doesn't have doors that always open, you could create a function that randomises which doors are inserted into the table during boarding, so that passengers only board the doors that you visually open.
+
+## ENT.Cameras = {}
+
+This is an array for defining where the cameras for the SHIFT + arrow keys are and what they're called. Accepts Vector coordinates and angles.
+
+`ENT.Cameras = {`
+    `{Vector(480.5+17,-40,110),Angle(0,-90,0),"Train.UF_U2.Destinations"},`
+    `{Vector(407.5+10,6,100),Angle(0,180+5,0),"Train.UF_U2.PassengerStanding"},`
+	`{Vector(70.5+10,6,100),Angle(0,0,0),"Train.UF_U2.PassengerStanding2"},`
+    `{Vector(490.5+90,0,150),Angle(0,180,0),"Train.Common.RouteNumber"},`
+    `{Vector(570,0,70),Angle(80,0,0),"Train.Common.CouplerCamera"},`
+`}`
+
+## ENT.MirrorCameras
+
+Array for the mirror cameras.
+
+`ENT.MirrorCams = {`
+    `{Vector(407.5+30,40,5) ,Angle(30,10,0),"Train.U2.Left"},`
+    `{Vector(450+13,0,26),Angle(60,0,0),"Train.U2.Right"},`
+`}`
+
+## function ENT:InitializeSystems
+
+Tells the train which systems to load.
+
+`function ENT:InitializeSystems()`
+	`self:LoadSystem("Duewag_U2")`
+	`self:LoadSystem("Duewag_Deadman")`
+	`self:LoadSystem("IBIS")`
+	`self:LoadSystem("Duewag_Battery")`
+	`--self:LoadSystem("duewag_electric")`
+`end`
+
+## ENT.SubwayTrain
+
+Information for the train spawner on the car. Pretty self-explanatiory.
+
+`ENT.SubwayTrain = {`
+	`Type = "U2",`
+	`Name = "U2h",`
+	`WagType = 0, --zero for trailer or head, 1 for only head, 2 for only trailer`
+	`Manufacturer = "Duewag",`
+`}`

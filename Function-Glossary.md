@@ -1,7 +1,7 @@
 #  cl_init.lua
 
 
-***
+
 
 ## ENT:Animate(clientProp, value, min, max, speed, damping, stickyness)
 Animates a prop according to its hardcoded pose parameters. The pose parameter needs to have the name "position" defined in the model's qc file.
@@ -16,16 +16,16 @@ Animates a prop according to its hardcoded pose parameters. The pose parameter n
 
 
 
-***
+
 
 
 
 ## function ENT:AnimateFrom(clientProp,from,min,max)
 
-> TODO: Find out what it does. Never used it before or seen it used.
+TODO: Find out what it does. Never used it before or seen it used.
 
 
-***
+
 
 
 ## function ENT:CreateRT(name, w, h)
@@ -37,7 +37,7 @@ Create a rectangle of a certain dimension. Used for things like the LCD screens.
 > `h`: height   
 
 
-***
+
 
 
 ## function ENT:DrawDigit(cx,cy,digit,scalex,scaley,thickness)
@@ -49,7 +49,7 @@ This seems to draw a segment display number. Probably used on those trains with 
 
 
 
-***
+
 
 
 ## function ENT:DrawOnPanel(index,func,overr)   
@@ -57,50 +57,50 @@ This seems to draw a segment display number. Probably used on those trains with 
 > TODO   
 
 
-***   
+
 
 ## function ENT:DrawRTOnPanel(index,rt,overr)   
 
 > TODO
 
-***
+
 
 ## self:DrawOnPanel(index,func,overr)
 
-> Internal function for drawing something onto a panel. Can presumably be used to develop your own functions that could do some arbitrary 2D rendering.
+Internal function for drawing something onto a panel. Can presumably be used to develop your own functions that could do some arbitrary 2D rendering.
 
-***
+
 
 ## self:DrawSchedule(panel)
 
-> Draws a schedule table on a given ``panel``. Currently unused.
+Draws a schedule table on a given ``panel``. Currently unused.
 
-***
+
 
 
 ## self:GetNW2Int("name", fallback_value_int)
 
 Same as `self:GetNWInt`. Reads a networked integer from the server, if the NW2Int was called by a server script. If a clienside script defined the NW2Int, it can only be read clientside. If it was defined serverside, both client and server scripts can read from it. Read about the intricacies [here](https://wiki.facepunch.com/gmod/Entity:SetNWInt).
 
-***
+
 
 ## self:GetPackedBool("name", fallback_value_bool)
 
  Same as [this](https://wiki.facepunch.com/gmod/Entity:GetNWBool). Sometimes used in place of the original function for _whatever reason_.
 
-***
+
 
 ## self:HideButton(clientProp, value)
 
  Presumably hides a button. Could be useful in certain situations. Untested by the author.
 
-***
+
 
 ## self:HidePanel(kp,hide)
 
 Hides a given panel in `kp`. Set the second argument `hide` to a boolean. Could presumably be used in cases like a circuit breaker panel that hides breaker switches, so only if it's opened shall the panel be visible.
 
-***
+
 
 ## self:PlayOnce(soundid,location,range,pitch,randoff)
 
@@ -110,7 +110,7 @@ Plays an unlooped given sound by name. Make sure it is only triggered once for o
 > `range`: Self-explanatory. Experiment with the audible range until it sounds right. For some reason, the default range of 0.50 is hardcoded for when the sound name is "switch".
 > `randoff`: Disable range randomisation. You can omit this argument if you don't want to do this.
 
-***
+
 
 ## self:SetLightPower(index,power,brightness)
 

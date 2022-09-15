@@ -6,13 +6,13 @@
 ## ENT:Animate(clientProp, value, min, max, speed, damping, stickyness)
 Animates a prop according to its hardcoded pose parameters. The pose parameter needs to have the name "position" defined in the model's qc file.
 
-> ``clientProp``:Name of the prop to be animated, defined in ENT.ClientProp.   
-> ``value``: Percentage of pose parameter. Can be static integer or name of a variable. Obviously the latter should be used.   
-> ``min``: minimum value of the pose parameter as defined in qc   
-> ``max``: maximum value of the pose parameter as defined in qc   
-> ``speed``: How quickly the animation should try to follow the animation change. It's best to play around with this value, in order to ascertain what speed looks most natural.   
-> ``damping``: TODO: Find out.   
-> ``stickyness``: TODO: Find out.    
+> `clientProp`:Name of the prop to be animated, defined in ENT.ClientProp.   
+> `value`: Percentage of pose parameter. Can be static integer or name of a variable. Obviously the latter should be used.   
+> `min`: minimum value of the pose parameter as defined in qc   
+> `max`: maximum value of the pose parameter as defined in qc   
+> `speed`: How quickly the animation should try to follow the animation change. It's best to play around with this value, in order to ascertain what speed looks most natural.   
+> `damping`: TODO: Find out.   
+> `stickyness`: TODO: Find out.    
 
 
 
@@ -32,9 +32,9 @@ Animates a prop according to its hardcoded pose parameters. The pose parameter n
 
 Create a rectangle of a certain dimension. Used for things like the LCD screens.
 
-> ``name``: Name of the rectangle object   
-> ``w``: Width   
-> ``h``: height   
+> `name`: Name of the rectangle object   
+> `w`: Width   
+> `h`: height   
 
 
 ***
@@ -80,7 +80,7 @@ This seems to draw a segment display number. Probably used on those trains with 
 
 ## self:GetNW2Int("name", fallback_value_int)
 
-Same as ``self:GetNWInt``. Reads a networked integer from the server, if the NW2Int was called by a server script. If a clienside script defined the NW2Int, it can only be read clientside. If it was defined serverside, both client and server scripts can read from it. Read about the intricacies [here](https://wiki.facepunch.com/gmod/Entity:SetNWInt).
+Same as `self:GetNWInt`. Reads a networked integer from the server, if the NW2Int was called by a server script. If a clienside script defined the NW2Int, it can only be read clientside. If it was defined serverside, both client and server scripts can read from it. Read about the intricacies [here](https://wiki.facepunch.com/gmod/Entity:SetNWInt).
 
 ***
 
@@ -98,17 +98,17 @@ Same as ``self:GetNWInt``. Reads a networked integer from the server, if the NW2
 
 ## self:HidePanel(kp,hide)
 
-Hides a given panel in ``kp``. Set the second argument ``hide`` to a boolean. Could presumably be used in cases like a circuit breaker panel that hides breaker switches, so only if it's opened shall the panel be visible.
+Hides a given panel in `kp`. Set the second argument `hide` to a boolean. Could presumably be used in cases like a circuit breaker panel that hides breaker switches, so only if it's opened shall the panel be visible.
 
 ***
 
 ## self:PlayOnce(soundid,location,range,pitch,randoff)
 
 Plays an unlooped given sound by name. Make sure it is only triggered once for one tick, otherwise the sound will restart every tick, constantly interrupting itself. Ie only use this in conjunction with a function that only triggers once.
-> ``soundid``: sound name you defined in shared.lua. If the passed argument is a table array, it will choose randomly from the list of sounds you pass.
-> ``location``: Valid string values are "cab", "instructor", "front_bogey", "read_bogey". Leave unset if you don't want to have the sound play in a certain location.
-> ``range``: Self-explanatory. Experiment with the audible range until it sounds right. For some reason, the default range of 0.50 is hardcoded for when the sound name is "switch".
-> ``randoff``: Disable range randomisation. You can omit this argument if you don't want to do this.
+> `soundid`: sound name you defined in shared.lua. If the passed argument is a table array, it will choose randomly from the list of sounds you pass.
+> `location`: Valid string values are "cab", "instructor", "front_bogey", "read_bogey". Leave unset if you don't want to have the sound play in a certain location.
+> `range`: Self-explanatory. Experiment with the audible range until it sounds right. For some reason, the default range of 0.50 is hardcoded for when the sound name is "switch".
+> `randoff`: Disable range randomisation. You can omit this argument if you don't want to do this.
 
 ***
 
@@ -116,9 +116,9 @@ Plays an unlooped given sound by name. Make sure it is only triggered once for o
 
 Turns a preset light on and off.
 
-> ``index``: Light index number that you defined in your lights array
-> ``power``: On or off, accepts a boolean argument
-> ``brightness``: Manually define a brightness
+> `index`: Light index number that you defined in your lights array
+> `power`: On or off, accepts a boolean argument
+> `brightness`: Manually define a brightness
 
 ***
 
@@ -132,11 +132,11 @@ Same as [this](https://wiki.facepunch.com/gmod/Entity:SetNWInt).
 
 Enables a looped sound.
 
-> ``sound``: The sound name
-> ``volume``: well, duuh
-> ``pitch``: *blows raspberry*
-> ``timeout``: Disables the sound after given seconds? (Citation needed)
-> ``range``: Range of the sound. Same as the argument on PlaySound
+> `sound`: The sound name
+> `volume`: well, duuh
+> `pitch`: *blows raspberry*
+> `timeout`: Disables the sound after given seconds? (Citation needed)
+> `range`: Range of the sound. Same as the argument on PlaySound
 
 ## self:ShowHide(clientProp, value)
 
@@ -169,17 +169,17 @@ Sets the parameters for the train spawner.
 
 Example: 
 
-`function ENT:TrainSpawnerUpdate()
+```function ENT:TrainSpawnerUpdate()
 			
 		
-        `self.FrontCouple:SetParameters() --get the coupler type from the variable`
-        `self.RearCouple:SetParameters()`
-		`local tex = "Def_U2"`
-		`self:UpdateTextures()`
-		`--self:UpdateLampsColors()`
-		`self.FrontCouple.CoupleType = "U2" --ensures the couplers are the correct model`
-		`self.RearCouple.CoupleType = "U2"`
-end`
+        self.FrontCouple:SetParameters() --get the coupler type from the variable
+        self.RearCouple:SetParameters()
+		local tex = "Def_U2"
+		self:UpdateTextures()
+		--self:UpdateLampsColors()
+		self.FrontCouple.CoupleType = "U2" --ensures the couplers are the correct model`
+		self.RearCouple.CoupleType = "U2"
+end```
 
 ## self:WriteTrainWire(num,value)
 
@@ -220,6 +220,7 @@ end```
 ## ENT:GetStandingArea()
 
 Defines the area where passengers stand. Defined as Vector starting at xyz, ending at vector xyz. Experiment, or find out the rough coordinates from your Model in Blender.
+
 ```function ENT:GetStandingArea()
     return Vector(465,-20,35),Vector(60,20,35)
 end```

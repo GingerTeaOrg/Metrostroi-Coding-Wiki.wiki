@@ -137,10 +137,14 @@ Same as [this](https://wiki.facepunch.com/gmod/Entity:SetNWInt).
 Enables a looped sound.
 
 > `sound`: The sound name
+
 > `volume`: well, duuh
+
 > `pitch`: *blows raspberry*
+
 > `timeout`: Disables the sound after given seconds? (Citation needed)
-> `range`: Range of the sound. Same as the argument on PlaySound
+
+> `range`: Range of the sound. Same as the argument on PlayOnce.
 
 ## self:ShowHide(clientProp, value)
 

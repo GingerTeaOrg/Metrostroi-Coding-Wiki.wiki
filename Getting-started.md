@@ -4,7 +4,7 @@ The scripts can be found in the extracted Metrostroi addon folder under ``lua/en
 
 Copy them into a new folder with the naming pattern ``gmod_subway_`` followed by whatever name you desire and make sure the folder you create sits in ``lua/entities``.
 
-We also need to go and fetch its systems file. Go to ``lua/metrostroi/systems/`` and copy ``sys_tatra_systems.lua`` into the same folder. Rename it ``sys_`` followed by whatever name you choose.
+We also need to go and fetch its systems file. Go to ``lua/metrostroi/systems/`` and copy ``sys_tatra_systems.lua`` into the same folder you're taking it from. Rename it ``sys_`` followed by whatever name you choose.
 
 Open the file in your preferred text editor (do NOT torture yourself by using a standard editor like Notepad, use a better one like Notepad++ or even VSCodium) and look for the line containing ``DefineSystem`` and change the string in the parentheses to anything you wish. It's probably best to make it relevant to your train though.
 

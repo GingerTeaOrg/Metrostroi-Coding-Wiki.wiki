@@ -167,7 +167,7 @@ Set model according to path that you pass as string, ie ``"models/lilly/uf/u2/u2
 
 Sets the parameters for the train spawner.
 
-Example: ```
+Example: ``
 
 function ENT:TrainSpawnerUpdate()
 			
@@ -179,7 +179,7 @@ function ENT:TrainSpawnerUpdate()
 		--self:UpdateLampsColors()
 		self.FrontCouple.CoupleType = "U2" --ensures the couplers are the correct model
 		self.RearCouple.CoupleType = "U2"
-```
+``
 
 ## self:WriteTrainWire(num,value)
 

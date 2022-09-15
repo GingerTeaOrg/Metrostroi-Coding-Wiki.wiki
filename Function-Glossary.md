@@ -148,11 +148,11 @@ Enables a looped sound.
 
 ## self:ShowHide(clientProp, value)
 
-> Hide or show given client prop. First argument is the name of the prop you've given it in a ClientProp entry, second is a boolean. Can naturally be used in conjunction with a boolean variable as an input.
+ Hide or show given client prop. First argument is the name of the prop you've given it in a ClientProp entry, second is a boolean. Can naturally be used in conjunction with a boolean variable as an input.
 
 ## self:ShowHideSmooth(clientProp, value)
 
-> Smoothly hides or shows a client prop. Could be useful for things like smoothly fading in the prop that goes in front of your headlights, to simulate the lights being toggled. Same as its instant counterpart.
+ Smoothly hides or shows a client prop. Could be useful for things like smoothly fading in the prop that goes in front of your headlights, to simulate the lights being toggled. Same as its instant counterpart.
 
 ## self:ShowHideSmoothFrom
 
@@ -161,7 +161,7 @@ Enables a looped sound.
 
 ## self:UpdateTextures()
 
-> Forces the entity to update its textures. Useful if for whatever reason, skins aren't being applied.
+Forces the entity to update its textures. Useful if for whatever reason, skins aren't being applied.
 
 
 

@@ -104,7 +104,7 @@ Hides a given panel in ``kp``. Set the second argument ``hide`` to a boolean. Co
 
 ## self:PlayOnce(soundid,location,range,pitch,randoff)
 
-Plays an unlooped given sound by name.
+Plays an unlooped given sound by name. Make sure it is only triggered once for one tick, otherwise the sound will restart every tick, constantly interrupting itself. Ie only use this in conjunction with a function that only triggers once.
 > ``soundid``: sound name you defined in shared.lua. If the passed argument is a table array, it will choose randomly from the list of sounds you pass.
 > ``location``: Valid string values are "cab", "instructor", "front_bogey", "read_bogey". Leave unset if you don't want to have the sound play in a certain location.
 > ``range``: Self-explanatory. Experiment with the audible range until it sounds right. For some reason, the default range of 0.50 is hardcoded for when the sound name is "switch".
@@ -159,9 +159,47 @@ Enables a looped sound.
 
 #  init.lua
 
+## self:SetModel("modelname")
 
+Set model according to path that you pass as string, ie ``"models/lilly/uf/u2/u2h.mdl"``. Occurs in ``function ENT:Initialize()``. See your example script that you copied in "Getting Started".
 
+## function ENT:TrainSpawnerUpdate()
 
+Sets the parameters for the train spawner.
+
+Example: ```
+
+function ENT:TrainSpawnerUpdate()
+			
+		
+        self.FrontCouple:SetParameters() --get the coupler type from the variable
+        self.RearCouple:SetParameters()
+		local tex = "Def_U2"
+		self:UpdateTextures()
+		--self:UpdateLampsColors()
+		self.FrontCouple.CoupleType = "U2" --ensures the couplers are the correct model
+		self.RearCouple.CoupleType = "U2"
+```
+
+## self:WriteTrainWire(num,value)
+
+Write to a train wire that will be available across all coupled units. Expects an integer for ``value``.
+
+## self:ReadTrainWire(num)
+
+Read from a given train wire.
+
+## self.System_Name:TriggerInput(name,value)
+
+Writes a value to a system's input.
+
+## ENT:OnButtonPress(button,ply)
+
+This function assigns actions to the button names defined in the keymap. More on that on the page for buttons.
+
+## ENT:OnButtonRelease(button,ply)
+
+This function sets an action for when a given button is released. Useful for buttons that cause an action for as long as they are held down, ie deadman's pedal. More on that on the buttons page.
 
 
 

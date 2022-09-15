@@ -169,7 +169,7 @@ Sets the parameters for the train spawner.
 
 Example: 
 
-`function ENT:TrainSpawnerUpdate()`
+`function ENT:TrainSpawnerUpdate()
 			
 		
         `self.FrontCouple:SetParameters() --get the coupler type from the variable`
@@ -179,7 +179,7 @@ Example:
 		`--self:UpdateLampsColors()`
 		`self.FrontCouple.CoupleType = "U2" --ensures the couplers are the correct model`
 		`self.RearCouple.CoupleType = "U2"`
-`end`
+end`
 
 ## self:WriteTrainWire(num,value)
 

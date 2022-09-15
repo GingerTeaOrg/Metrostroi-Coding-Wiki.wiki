@@ -65,35 +65,95 @@ This seems to draw a segment display number. Probably used on those trains with 
 
 ***
 
-self:DrawOnPanel
+## self:DrawOnPanel(index,func,overr)
 
-self:DrawSchedule
+> Internal function for drawing something onto a panel. Can presumably be used to develop your own functions that could do some arbitrary 2D rendering.
 
-self:GetNW2Int
+***
 
-self:GetPackedBool
+## self:DrawSchedule(panel)
 
-self:HideButton
+> Draws a schedule table on a given ``panel``. Currently unused.
 
-self:HidePanel
-
-self:PlayOnce
-
-self:SetLightPower
-
-self:SetNW2Int
-
-self:SetSoundState
-
-self:ShowHide
-
-self:ShowHideSmooth
-
-self:ShowHideSmoothFrom
-
-self:UpdateTextures
+***
 
 
+## self:GetNW2Int("name", fallback_value_int)
+
+Same as ``self:GetNWInt``. Reads a networked integer from the server, if the NW2Int was called by a server script. If a clienside script defined the NW2Int, it can only be read clientside. If it was defined serverside, both client and server scripts can read from it. Read about the intricacies [here](https://wiki.facepunch.com/gmod/Entity:SetNWInt).
+
+***
+
+## self:GetPackedBool("name", fallback_value_bool)
+
+ Same as [this](https://wiki.facepunch.com/gmod/Entity:GetNWBool). Sometimes used in place of the original function for _whatever reason_.
+
+***
+
+## self:HideButton(clientProp, value)
+
+ Presumably hides a button. Could be useful in certain situations. Untested by the author.
+
+***
+
+## self:HidePanel(kp,hide)
+
+Hides a given panel in ``kp``. Set the second argument ``hide`` to a boolean. Could presumably be used in cases like a circuit breaker panel that hides breaker switches, so only if it's opened shall the panel be visible.
+
+***
+
+## self:PlayOnce(soundid,location,range,pitch,randoff)
+
+Plays an unlooped given sound by name.
+> ``soundid``: sound name you defined in shared.lua. If the passed argument is a table array, it will choose randomly from the list of sounds you pass.
+> ``location``: Valid string values are "cab", "instructor", "front_bogey", "read_bogey". Leave unset if you don't want to have the sound play in a certain location.
+> ``range``: Self-explanatory. Experiment with the audible range until it sounds right. For some reason, the default range of 0.50 is hardcoded for when the sound name is "switch".
+> ``randoff``: Disable range randomisation. You can omit this argument if you don't want to do this.
+
+***
+
+## self:SetLightPower(index,power,brightness)
+
+Turns a preset light on and off.
+
+> ``index``: Light index number that you defined in your lights array
+> ``power``: On or off, accepts a boolean argument
+> ``brightness``: Manually define a brightness
+
+***
+
+## self:SetNW2Int
+
+Same as [this](https://wiki.facepunch.com/gmod/Entity:SetNWInt).
+
+***
+
+## self:SetSoundState(sound,volume,pitch,timeout,range)
+
+Enables a looped sound.
+
+> ``sound``: The sound name
+> ``volume``: well, duuh
+> ``pitch``: *blows raspberry*
+> ``timeout``: Disables the sound after given seconds? (Citation needed)
+> ``range``: Range of the sound. Same as the argument on PlaySound
+
+## self:ShowHide(clientProp, value)
+
+> Hide or show given client prop. First argument is the name of the prop you've given it in a ClientProp entry, second is a boolean. Can naturally be used in conjunction with a boolean variable as an input.
+
+## self:ShowHideSmooth(clientProp, value)
+
+> Smoothly hides or shows a client prop. Could be useful for things like smoothly fading in the prop that goes in front of your headlights, to simulate the lights being toggled. Same as its instant counterpart.
+
+## self:ShowHideSmoothFrom
+
+> TODO
+
+
+## self:UpdateTextures()
+
+> Forces the entity to update its textures. Useful if for whatever reason, skins aren't being applied.
 
 
 

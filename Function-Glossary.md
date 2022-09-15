@@ -193,7 +193,7 @@ end
 
 ## self:WriteTrainWire(num,value)
 
-Write to a train wire that will be available across all coupled units. Expects an integer for `value`.
+Write to a train wire that will be available across all coupled units. Expects an integer for `value`. I recommend keeping an excel sheet or txt somewhere that notes which wire number does what, because Metrostroi is sure as shite not going to tell you.
 
 ## self:ReadTrainWire(num)
 

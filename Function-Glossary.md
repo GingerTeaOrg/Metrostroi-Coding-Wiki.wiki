@@ -290,7 +290,7 @@ end
 
 ## ENT.SubwayTrain
 
-Information for the train spawner on the car. Pretty self-explanatiory.
+Information for the train spawner on the car. Pretty self-explanatiory. Metrostroi trains have got some extra information like ARS, electrical coupling type, etc. But those are probably not relevant for you, unless you're coding a Russian Metro train that supports these systems. This is the minimum version:
 
 ```lua
 ENT.SubwayTrain = {

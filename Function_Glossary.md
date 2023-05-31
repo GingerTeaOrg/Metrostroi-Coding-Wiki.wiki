@@ -7,12 +7,12 @@
 Animates a prop according to its hardcoded pose parameters. The pose parameter needs to have the name "position" defined in the model's qc file.
 
 > `clientProp`:Name of the prop to be animated, defined in ENT.ClientProp.   
-> `value`: Percentage of pose parameter. Can be static integer/float or name of a variable. Obviously the latter should be used.   
+> `value`: Percentage of pose parameter. Can be static integer or name of a variable. Obviously the latter should be used.   
 > `min`: minimum value of the pose parameter as defined in qc   
 > `max`: maximum value of the pose parameter as defined in qc   
 > `speed`: How quickly the animation should try to follow the animation change. It's best to play around with this value, in order to ascertain what speed looks most natural.   
-> `damping`: Floating number expected. Dampens the rubber banding effect   
-> `stickyness`: If false, the resulting animation produces a slight rubber banding effect, before settling on its position   
+> `damping`: TODO: Find out.   
+> `stickyness`: TODO: Find out.    
 
 
 

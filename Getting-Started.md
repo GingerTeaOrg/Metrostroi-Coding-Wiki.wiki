@@ -20,6 +20,7 @@ Open the file in your preferred text editor (do NOT torture yourself by using a 
 Next, to keep your train from erroring upon spawn, you need to go to the train script folder that you've created. Open shared.lua and look for a line containing ``LoadSystem``. Replace the String within the parentheses with whatever you named your system in the line containing ``DefineSystem``.
 
 While we're in this file, feel free to change the display name of your entity. You have to add a few instructions at the top in order to make that work. See [here](https://wiki.facepunch.com/gmod/Structures/ENT) for a listing of those. You may change the category, author name, entity name, etc to your liking.
+
 ![image](https://github.com/user-attachments/assets/176535e6-8bfb-4d10-aaeb-489aa35cdbee)
 
 

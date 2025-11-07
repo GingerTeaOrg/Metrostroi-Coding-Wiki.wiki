@@ -6,7 +6,7 @@
   * [File Names and Paths](./File Names and Paths)
   * [Lights](./Lights)
   * [README](./README)
-  * [Required Tools](./Required Tools)
+  * [Required Tools](./"Required Tools")
   * [Sounds Setup and Usage](./Sounds Setup and Usage)
 
 
